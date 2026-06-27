@@ -1,0 +1,115 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   board.css  –  SVG game-board element styles
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Dots ────────────────────────────────────────────────────────────────── */
+.dot {
+  fill: var(--dot-color);
+  filter: drop-shadow(0 0 3px rgba(226, 232, 240, 0.5));
+  transition: r 200ms var(--ease);
+}
+
+/* ── Lines ───────────────────────────────────────────────────────────────── */
+.game-line {
+  stroke: var(--line-undrawn);
+  stroke-linecap: round;
+  transition:
+    stroke         var(--dur-normal) var(--ease),
+    stroke-width   var(--dur-normal) var(--ease),
+    filter         var(--dur-normal) var(--ease),
+    stroke-dashoffset 280ms var(--ease);
+}
+
+/* Hover preview (green ghost) */
+.game-line.hover {
+  stroke: rgba(34, 197, 94, 0.55);
+  stroke-width: calc(var(--lw, 4px) * 1.5);
+  cursor: pointer;
+}
+
+/* Drawn by human */
+.game-line.drawn-human {
+  stroke: var(--line-human);
+  filter: drop-shadow(0 0 4px rgba(34, 197, 94, 0.65));
+  animation: lineDraw 240ms var(--ease) both;
+}
+
+/* Drawn by AI */
+.game-line.drawn-ai {
+  stroke: var(--line-ai);
+  filter: drop-shadow(0 0 4px rgba(250, 204, 21, 0.55));
+  animation: lineDraw 240ms var(--ease) both;
+}
+
+@keyframes lineDraw {
+  from { stroke-dashoffset: var(--line-len, 60); }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* ── Box fills ───────────────────────────────────────────────────────────── */
+.box-cell {
+  transition:
+    fill   var(--dur-slow)   var(--ease),
+    opacity var(--dur-slow)  var(--ease);
+}
+
+.box-cell.box-filled {
+  animation: boxReveal 320ms var(--ease) both;
+}
+
+.box-cell.box-human {
+  fill: var(--human-box);
+}
+.box-cell.box-ai {
+  fill: var(--ai-box);
+}
+
+@keyframes boxReveal {
+  from { opacity: 0; transform-origin: center; transform: scale(0.55); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ── Box labels (H / S) ───────────────────────────────────────────────────── */
+.box-label {
+  font-family: var(--font-game, 'Orbitron', sans-serif);
+  font-weight: 900;
+  user-select: none;
+  pointer-events: none;
+  animation: labelPop 300ms var(--ease) both;
+}
+
+@keyframes labelPop {
+  from { opacity: 0; }
+  50%  { opacity: 1; transform: scale(1.35); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ── Hit targets ─────────────────────────────────────────────────────────── */
+#hit-group rect {
+  cursor: pointer;
+}
+#hit-group rect:focus-visible {
+  outline: 2px solid var(--human-color);
+  outline-offset: 2px;
+}
+
+/* ── Score bump animation (used by JS) ───────────────────────────────────── */
+.score-bump {
+  animation: scoreBump 380ms var(--ease) both;
+}
+@keyframes scoreBump {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.40); }
+  70%  { transform: scale(0.90); }
+  100% { transform: scale(1); }
+}
+
+/* ── Turn badge pulse (used by JS) ──────────────────────────────────────── */
+.turn-pulse {
+  animation: turnPulse 450ms var(--ease) both;
+}
+@keyframes turnPulse {
+  0%   { transform: scale(1);    opacity: 1; }
+  30%  { transform: scale(1.12); opacity: 0.75; }
+  100% { transform: scale(1);    opacity: 1; }
+}

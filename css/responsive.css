@@ -1,0 +1,144 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   responsive.css  –  Breakpoint overrides for tablet and mobile
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Large desktop (> 1400px) ─────────────────────────────────────────────── */
+@media (min-width: 1400px) {
+  .game-sidebar { width: 220px; }
+}
+
+/* ── Tablet landscape / small desktop (900–1200px) ────────────────────────── */
+@media (max-width: 1200px) {
+  .game-sidebar { width: 180px; }
+  .sidebar-card h3 { font-size: 0.72rem; }
+  .stat-row { font-size: 0.80rem; }
+}
+
+/* ── Tablet portrait (< 900px) ────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  /* Collapse sidebar into header info chips */
+  .game-sidebar { display: none; }
+
+  #game-screen {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "turnbar"
+      "main"
+      "footer";
+  }
+
+  .game-header { padding: 8px 14px; gap: 8px; }
+  .header-chip { font-size: 0.72rem; padding: 3px 8px; }
+  .score-val   { font-size: 1.2rem; }
+  .turn-badge  { font-size: 0.78rem; padding: 4px 10px; }
+
+  .turn-bar { font-size: 0.85rem; padding: 8px 14px; }
+
+  .game-footer { gap: 7px; padding: 8px 14px; }
+  .game-footer .btn { padding: 9px 13px; font-size: 0.82rem; }
+
+  /* Slightly more board padding on tablet */
+  .game-main { padding: 10px; }
+}
+
+/* ── Mobile (< 600px) ─────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  /* Home screen */
+  .home-card { padding: 22px 18px; gap: 20px; }
+  .logo-badge { width: 58px; height: 58px; font-size: 28px; }
+  .game-title { font-size: clamp(1.5rem, 7vw, 2.2rem); }
+  .game-subtitle { font-size: 0.85rem; }
+
+  .size-btn, .diff-btn { padding: 8px 10px; font-size: 0.82rem; min-width: 48px; }
+  .btn-lg { padding: 14px 28px; font-size: 1rem; }
+  .home-actions .btn { max-width: none; flex: 1 1 90px; }
+
+  /* Game header: stack into two rows */
+  .game-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 8px 12px;
+  }
+  .header-section {
+    justify-content: space-between;
+  }
+  .score-display { padding: 5px 12px; }
+  .score-val { font-size: 1.1rem; }
+
+  /* Game footer: icon-only or short labels */
+  .game-footer { gap: 5px; padding: 7px 10px; }
+  .game-footer .btn { padding: 9px 11px; font-size: 0.80rem; flex: 1 1 auto; }
+
+  /* Smaller dots/lines for dense boards are handled by boardRenderer */
+  .game-main { padding: 6px; }
+
+  .turn-bar { font-size: 0.78rem; padding: 7px 12px; }
+
+  /* Dialogs */
+  .dialog-content { padding: 22px 18px; border-radius: var(--r-lg); }
+  .winner-emoji { font-size: 3rem; }
+  .winner-title { font-size: 1.6rem; }
+  .stats-grid { grid-template-columns: 1fr; }
+
+  /* Notifications */
+  #notification-container { top: auto; bottom: 80px; right: 12px; }
+  .notification { font-size: 0.82rem; }
+}
+
+/* ── Very small screens (< 380px) ─────────────────────────────────────────── */
+@media (max-width: 380px) {
+  .game-footer .btn { padding: 8px 7px; font-size: 0.73rem; }
+  .score-display { padding: 4px 8px; }
+  .turn-badge { font-size: 0.72rem; }
+  .size-btn, .diff-btn { padding: 7px 8px; font-size: 0.76rem; }
+}
+
+/* ── Landscape phones ─────────────────────────────────────────────────────── */
+@media (max-height: 500px) and (orientation: landscape) {
+  #home-screen { flex-direction: row; flex-wrap: wrap; padding: 10px; }
+  .home-card {
+    max-width: 480px;
+    padding: 16px 20px;
+    gap: 12px;
+    margin: auto;
+  }
+
+  .game-header { padding: 5px 12px; }
+  .game-footer { padding: 5px 12px; }
+  .game-main   { padding: 4px; }
+
+  .logo-badge { display: none; }
+  .game-title { font-size: 1.4rem; }
+  .game-subtitle { display: none; }
+}
+
+/* ── High-DPI / retina ────────────────────────────────────────────────────── */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .dot { shape-rendering: geometricPrecision; }
+  .game-line { shape-rendering: geometricPrecision; }
+}
+
+/* ── Reduced motion ───────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration:   0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration:  0.01ms !important;
+  }
+  body::before, body::after { animation: none; }
+  #confetti-container { display: none !important; }
+}
+
+/* ── Touch-friendly hit targets ───────────────────────────────────────────── */
+@media (pointer: coarse) {
+  /* Ensure tap targets are at least 44×44 px;
+     the SVG hit rects are already sized generously by JS,
+     but we boost buttons here. */
+  .btn { min-height: 44px; }
+  .btn-icon { min-width: 44px; min-height: 44px; }
+  .size-btn, .diff-btn { min-height: 40px; }
+}
